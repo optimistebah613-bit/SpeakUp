@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Speak Up – Pratique orale d’anglais</title>
+<meta name="claude:search" content="Application d’entraînement à l’oral en anglais pour francophones de niveau élémentaire (A2). On écoute une phrase, on la répète au micro et on reçoit un score de prononciation. Cinq leçons de la vie quotidienne avec conseils de prononciation. Proche d’une application de langue type shadowing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8F4;--surface:#fff;--ink:#12261C;--muted:#566B5F;--green:#0A7A4F;--on-green:#fff;--yellow:#F2B705;--red:#C8372D;--line:#D8E2DA;--ok:#0A7A4F;--mid:#B7791F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1912;--surface:#16271D;--ink:#EAF3EC;--muted:#9DB5A4;--green:#3DD598;--on-green:#08140D;--line:#26402F;--ok:#3DD598;--mid:#F2B705;--red:#FF7B6E}}
+:root[data-theme="dark"]{--bg:#0E1912;--surface:#16271D;--ink:#EAF3EC;--muted:#9DB5A4;--green:#3DD598;--on-green:#08140D;--line:#26402F;--ok:#3DD598;--mid:#F2B705;--red:#FF7B6E}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.en{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:30px;line-height:1.1;margin:8px 0 6px;font-weight:800}
+h2{font-size:22px;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.lesson{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.lesson .ic{font-size:28px}
+.lesson b{display:block}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.link{background:none;color:var(--green);font-weight:600;padding:8px 0}
+.tip{background:var(--surface);border-left:5px solid var(--yellow);border-radius:6px 14px 14px 6px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
+.en{font-size:28px;line-height:1.25;font-weight:800;margin:6px 0 10px}
+.en span{display:inline-block;margin:0 3px;padding:0 3px;border-radius:6px}
+.en .ok{color:var(--ok)}.en .no{color:var(--red);text-decoration:underline wavy}
+.fr{font-size:17px;margin-bottom:4px}
+.say{color:var(--muted);font-size:15px;margin-bottom:18px}
+.row{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.sec{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600}
+.mic{width:92px;height:92px;border-radius:50%;background:var(--green);color:var(--on-green);font-size:36px;box-shadow:0 0 0 8px color-mix(in srgb,var(--green) 20%,transparent)}
+.mic.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.res{min-height:64px;margin-top:16px;font-weight:600}
+.score{font-size:34px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.nav button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-weight:600}
+.nav button:disabled{opacity:.4}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.cur{outline:2px solid var(--ink);outline-offset:2px}
+.dots i.done{background:var(--green)}
+.self button{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 4px 0;font-weight:600}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var L=[
+{t:"Se présenter",e:"👋",tip:"Le « h » anglais est soufflé : expire de l’air, comme sur une vitre à embuer. Essaie : hello, how.",p:[
+["Hello, how are you?","Bonjour, comment ça va ?","hé-LÔ, haou ar you"],
+["I’m fine, thank you.","Je vais bien, merci.","aïm faïne, thank you"],
+["My name is Optimiste.","Je m’appelle Optimiste.","maï néïm iz op-ti-MISST"],
+["Nice to meet you.","Enchanté.","naïs tou MIIT you"],
+["I’m from Guinea.","Je viens de Guinée.","aïm from GUI-ni"],
+["I live in Conakry.","J’habite à Conakry.","aï liv in KO-na-kri"]]},
+{t:"Ma journée",e:"☀️",tip:"Le « th » : langue entre les dents, puis souffle. Pas de « z » ni de « s » ! Essaie : think, the.",p:[
+["I wake up at seven.","Je me réveille à sept heures.","aï wéïk eup at SÈ-vn"],
+["I study English every day.","J’étudie l’anglais tous les jours.","aï STEU-di ING-glich ÈV-ri dé"],
+["I want to build an app.","Je veux créer une application.","aï wont tou BILD an ap"],
+["I like to learn new things.","J’aime apprendre de nouvelles choses.","aï laïk tou leurn nyou thingz"],
+["I work on my computer.","Je travaille sur mon ordinateur.","aï weurk on maï kom-PYOU-teur"],
+["I go to bed at ten.","Je vais au lit à dix heures.","aï go tou bèd at tèn"]]},
+{t:"Au marché",e:"🛒",tip:"Le « r » anglais ne vient pas de la gorge : recourbe la langue sans toucher le palais. Essaie : rice, right.",p:[
+["How much is this?","C’est combien ?","haou meutch iz this"],
+["It’s too expensive.","C’est trop cher.","its tou ik-SPÈN-siv"],
+["Do you have rice?","Avez-vous du riz ?","dou you hav raïs"],
+["I would like some water, please.","Je voudrais de l’eau, s’il vous plaît.","aï woud laïk seum WO-teur pliz"],
+["I’m hungry.","J’ai faim.","aïm HEUN-gri"],
+["Can I have the bill, please?","Puis-je avoir l’addition, s’il vous plaît ?","kan aï hav the bil pliz"]]},
+{t:"Se déplacer",e:"🧭",tip:"L’accent de mot : une syllabe est plus forte et plus longue. station = STÉ-chn, pas sta-TION. Frappe la syllabe en majuscules.",p:[
+["Where is the station?","Où est la gare ?","wèr iz the STÉ-chn"],
+["Turn left.","Tournez à gauche.","teurn lèft"],
+["Go straight.","Allez tout droit.","go stréït"],
+["How far is it?","C’est à quelle distance ?","haou far iz it"],
+["I’m lost.","Je suis perdu.","aïm lost"],
+["Can you help me, please?","Pouvez-vous m’aider, s’il vous plaît ?","kan you hèlp mi pliz"]]},
+{t:"Se faire comprendre",e:"💬",tip:"Intonation : les questions oui/non montent à la fin, les questions en what / where / how descendent.",p:[
+["Can you repeat, please?","Pouvez-vous répéter ?","kan you ri-PIIT pliz"],
+["I don’t understand.","Je ne comprends pas.","aï dont eun-deur-STAND"],
+["Can you speak slowly?","Pouvez-vous parler lentement ?","kan you spiik SLO-li"],
+["What does this word mean?","Que veut dire ce mot ?","wot deuz this weurd miin"],
+["What do you think?","Qu’en pensez-vous ?","wot dou you think"],
+["I think it’s great.","Je trouve ça super.","aï think its gréït"]]}
+];
+var KEY="speakup-progress",prog={},cur=null,idx=0,rec=null,listening=false;
+try{prog=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){prog={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function done(l,i){return (prog[l+"-"+i]||0)>=80}
+function $(h){var d=document.createElement("div");d.innerHTML=h;return d}
+var app=document.getElementById("app");
+
+function home(){
+  cur=null;
+  var n=0,t=0;L.forEach(function(l,a){l.p.forEach(function(_,b){t++;if(done(a,b))n++})});
+  var h='<h1>Speak Up</h1><p class="muted">Écoute, répète, corrige-toi. Cinq leçons courtes pour parler anglais au quotidien.</p>'+
+  '<p><b>'+n+' / '+t+'</b> phrases réussies</p><div class="bar" style="margin-bottom:18px"><i style="width:'+(100*n/t)+'%"></i></div>';
+  L.forEach(function(l,a){
+    var d=l.p.filter(function(_,b){return done(a,b)}).length;
+    h+='<button class="lesson" data-l="'+a+'"><span class="ic">'+l.e+'</span><span style="flex:1"><b>'+l.t+'</b><span class="muted">'+d+' / '+l.p.length+' phrases</span><span class="bar"><i style="width:'+(100*d/l.p.length)+'%"></i></span></span></button>';
+  });
+  app.innerHTML=h;
+  app.querySelectorAll(".lesson").forEach(function(b){b.onclick=function(){cur=+b.dataset.l;idx=0;lesson()}});
+}
+
+function lesson(){
+  var l=L[cur],p=l.p[idx];
+  var words=p[0].split(" ").map(function(w){return "<span>"+w+"</span>"}).join(" ");
+  var dots=l.p.map(function(_,i){return '<i class="'+(done(cur,i)?"done ":"")+(i===idx?"cur":"")+'"></i>'}).join("");
+  app.innerHTML='<div class="top"><button class="link" id="back">‹ Leçons</button><span class="muted">'+l.e+' '+l.t+'</span></div>'+
+  (idx===0?'<div class="tip"><b>Astuce de prononciation.</b> '+l.tip+'</div>':'')+
+  '<div class="card"><div class="en" id="en">'+words+'</div><div class="fr">'+p[1]+'</div><div class="say">Se prononce ≈ <b>'+p[2]+'</b></div>'+
+  '<div class="row"><button class="sec" id="play">🔊 Écouter</button><button class="sec" id="slow">🐢 Lentement</button></div>'+
+  '<button class="mic" id="mic" aria-label="Parler">🎤</button><div class="muted" style="margin-top:10px;font-size:14px">Touche le micro et dis la phrase</div>'+
+  '<div class="res" id="res"></div></div>'+
+  '<div class="nav"><button id="prev"'+(idx===0?" disabled":"")+'>‹ Avant</button><div class="dots">'+dots+'</div><button id="next">'+(idx===l.p.length-1?"Terminer":"Suivant ›")+'</button></div>';
+  document.getElementById("back").onclick=home;
+  document.getElementById("prev").onclick=function(){stop();idx--;lesson()};
+  document.getElementById("next").onclick=function(){stop();if(idx===l.p.length-1)home();else{idx++;lesson()}};
+  document.getElementById("play").onclick=function(){speak(p[0],1)};
+  document.getElementById("slow").onclick=function(){speak(p[0],.6)};
+  document.getElementById("mic").onclick=toggleMic;
+}
+
+function speak(text,rate){
+  try{
+    if(!window.speechSynthesis)throw 0;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text.replace(/’/g,"'"));
+    u.lang="en-US";u.rate=rate;
+    var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_](US|GB)/i.test(x.lang)})[0];
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){setRes('<span class="muted">La lecture audio n’est pas disponible sur cet appareil.</span>')}
+}
+function setRes(h){var r=document.getElementById("res");if(r)r.innerHTML=h}
+function stop(){try{if(rec)rec.abort()}catch(e){}listening=false;try{speechSynthesis.cancel()}catch(e){}}
+
+function norm(s){
+  var m={"7":"seven","10":"ten"};
+  return s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean).map(function(w){return m[w]||w});
+}
+function toggleMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){fallback();return}
+  if(listening){try{rec.stop()}catch(e){}return}
+  var btn=document.getElementById("mic");
+  rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=3;
+  rec.onstart=function(){listening=true;btn.classList.add("on");setRes('<span class="muted">Je t’écoute…</span>')};
+  rec.onerror=function(ev){listening=false;btn.classList.remove("on");
+    if(ev.error==="not-allowed"||ev.error==="service-not-allowed"||ev.error==="audio-capture")fallback("Le micro n’est pas autorisé ici.");
+    else if(ev.error==="no-speech")setRes("Je n’ai rien entendu. Rapproche-toi du micro et réessaie.");
+    else if(ev.error!=="aborted")fallback("La reconnaissance vocale a échoué.")};
+  rec.onend=function(){listening=false;btn.classList.remove("on")};
+  rec.onresult=function(ev){
+    var best=null,bs=-1,target=norm(L[cur].p[idx][0]);
+    for(var i=0;i<ev.results[0].length;i++){var a=norm(ev.results[0][i].transcript),s=a.length?target.filter(function(w){return a.indexOf(w)>-1}).length:0;if(s>bs){bs=s;best=a}}
+    showScore(target,best||[]);
+  };
+  try{rec.start()}catch(e){fallback()}
+}
+function showScore(target,said){
+  var raw=L[cur].p[idx][0].split(" ");
+  var hit=0;
+  var html=raw.map(function(w){var n=norm(w)[0];var ok=!n||said.indexOf(n)>-1;if(n&&ok)hit++;return '<span class="'+(ok?"ok":"no")+'">'+w+"</span>"}).join(" ");
+  document.getElementById("en").innerHTML=html;
+  var cnt=raw.filter(function(w){return norm(w)[0]}).length||1;
+  var sc=Math.round(100*hit/cnt),k=cur+"-"+idx;
+  if(sc>(prog[k]||0)){prog[k]=sc;save()}
+  var msg=sc>=80?"Excellent ! Phrase réussie.":sc>=50?"Presque ! Réécoute et réessaie.":"Écoute encore la phrase, puis réessaie.";
+  setRes('<div class="score" style="color:'+(sc>=80?"var(--ok)":sc>=50?"var(--mid)":"var(--red)")+'">'+sc+' %</div>'+msg+'<div class="muted" style="font-weight:400;font-size:14px;margin-top:6px">J’ai compris : « '+said.join(" ")+' »</div>');
+  var d=document.querySelectorAll(".dots i")[idx];if(d&&sc>=80)d.classList.add("done");
+}
+function fallback(why){
+  setRes('<div class="muted" style="font-weight:400;margin-bottom:6px">'+(why||"Ton navigateur ne gère pas la reconnaissance vocale.")+' Dis la phrase à voix haute, puis évalue-toi :</div><div class="self"><button data-s="0">À revoir</button><button data-s="80">C’est bon</button></div>');
+  document.querySelectorAll(".self button").forEach(function(b){b.onclick=function(){
+    var k=cur+"-"+idx,s=+b.dataset.s;if(s>(prog[k]||0)){prog[k]=s;save()}
+    setRes(s?"Bien joué ! Passe à la phrase suivante.":"Réécoute la phrase lentement, puis réessaie.");
+    var d=document.querySelectorAll(".dots i")[idx];if(d&&s)d.classList.add("done")}});
+}
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+</script>
+</body>
+</html>
